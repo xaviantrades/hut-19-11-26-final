@@ -1,5 +1,6 @@
 import { appConfig } from '../config/app-config.js';
-import { pageRegistry } from '../data/page-registry.js';
+import { pageRegistry, routes } from '../data/page-registry.js';
+import { requireSession } from './route-guard.js';
 import { createSessionApi } from '../services/session-api.js';
 import { createLogger } from './logger.js';
 import { createErrorHandler } from './error-handler.js';
@@ -14,14 +15,12 @@ const app = document.getElementById('app');
 const errorBox = document.getElementById('global-error');
 const styles = createStyleManager({ logger });
 const session = createSessionApi({ apiOrigin: appConfig.apiOrigin });
+let router;
+const legacyUrl = path => new URL(path, appConfig.legacySiteOrigin || location.origin).href;
 const manager = createPageManager({ app, styles, globalStyles: ['./src/styles/app.css'], reportError: errors.report,
   context: {
-    session, logger, reportError: errors.report,
-    openDashboard: () => {
-      // Until migrated, retain the existing authenticated server dashboard.
-      const origin = appConfig.legacySiteOrigin || location.origin;
-      location.replace(new URL('/dashboard', origin).href);
-    }
+    session, logger, reportError: errors.report, legacyUrl,
+    openDashboard: () => { void router.navigate(routes.DASHBOARD, { replace: true }); }
   }
 });
 function showError(error, context) {
@@ -30,9 +29,14 @@ function showError(error, context) {
   errorBox.hidden = false;
   document.getElementById('app-loader')?.remove();
 }
-const router = createRouter({ routes: pageRegistry,
+router = createRouter({ routes: pageRegistry,
   async onRoute({ route, isCurrent, path }) {
     logger.debug('Loading route', { module: 'app', route: path });
+    if (route?.protected) {
+      const allowed = await requireSession(session);
+      if (!isCurrent()) return;
+      if (!allowed) { await router.navigate(routes.AUTH, { replace: true }); return; }
+    }
     const load = route?.load || (() => import('../pages/not-found/page.js'));
     if (await manager.show({ load, isCurrent })) errorBox.hidden = true;
   },

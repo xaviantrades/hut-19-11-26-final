@@ -1,0 +1,297 @@
+/* =========================
+           BASE & LAYOUT STYLES
+        ========================== */
+        [data-page="referrals"] * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        [data-page="referrals"] {
+            background-color: black; /* Deep dark background */
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            /* Allow vertical scrolling, prevent horizontal */
+            max-width: 100%;
+            overflow-x: hidden;
+            padding: 5px;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 400px; /* Mobile-first constraint */
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* =========================
+           CARD & SECTION STYLES
+        ========================== */
+        .card {
+
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-title {
+
+            font-size: 30px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 5px;
+
+        }
+
+        .header-subtitle {
+
+            font-size: 13px;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        /* --- Stats Grid --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .money-text {
+            color: #10b981; /* Emerald Green */
+        }
+
+        /* --- Progress Bar --- */
+        .progress-container {
+            margin-bottom: 20px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 5%; /* E.g., 3 out of 5 referrals */
+            background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        /* --- Link & Actions --- */
+        .link-box {
+            display: flex;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .link-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            padding: 12px 15px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .copy-btn {
+            background: #1e293b;
+            color: #10b981;
+            border: none;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:active {
+            background: #0f172a;
+        }
+
+        .share-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #1685ff 0%, #0056cc 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(22, 133, 255, 0.3);
+            transition: transform 0.1s;
+        }
+
+        .share-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* --- How It Works --- */
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 8px;
+        }
+
+        .steps-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .step-number {
+            background: rgba(22, 133, 255, 0.2);
+            color: #1685ff;
+            min-width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .step-text h4 {
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+        }
+
+        .step-text p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        /* --- Live Earnings Ticker --- */
+        .ticker-container {
+            max-height: 200px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            /* Hide scrollbar for clean look */
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .ticker-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .ticker-item {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .ticker-user {
+            color: #cbd5e1;
+        }
+
+        .ticker-amount {
+            color: #10b981;
+            font-weight: 700;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+
+/* =========================
+   HEADER
+========================== */
+.deposit-header {
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.deposit-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+}
+.back-btn {
+    position: absolute;
+    left: 2px;
+    top: 13px;
+    width: 25px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.back-btn::before {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(45deg);
+    left: 5px;
+    top: 5px;
+}

@@ -72,3 +72,11 @@ test('a superseded asynchronous page cannot overwrite a later route', async () =
   assert.equal(await slow, false); assert.equal(await fast, true);
   assert.equal(h.roots.length, 1); assert.equal(h.roots[0].dataset.page, 'fast');
 });
+
+test('protected route checks the server session and fails closed', async () => {
+  const { requireSession } = await import('../src/core/route-guard.js');
+  assert.equal(await requireSession({ current: async () => ({ ok: false, status: 401, data: { authenticated: false } }) }), false);
+  assert.equal(await requireSession({ current: async () => ({ ok: true, status: 200, data: { authenticated: true } }) }), true);
+  assert.equal(await requireSession({ current: async () => ({ ok: true, status: 200, data: {} }) }), false);
+  await assert.rejects(requireSession({ current: async () => ({ ok: false, status: 500, data: {} }) }), /500/);
+});

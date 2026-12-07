@@ -1,0 +1,185 @@
+[data-page="chats"] * {
+      box-sizing: border-box;
+    }
+
+
+    .page-header {
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.announcement-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 16px 15px;
+
+    background: #050505;
+
+
+
+    box-sizing: border-box;
+}
+
+/* Icon */
+.announcement-icon {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 140, 255, 0.12);
+
+    border: 1px solid rgba(0, 140, 255, 0.4);
+    border-radius: 12px;
+
+    color: #008cff;
+    font-size: 18px;
+}
+
+/* Title + subtitle */
+.announcement-heading {
+    min-width: 0;
+    flex: 1;
+}
+
+.announcement-heading h2 {
+    margin: 0 0 4px;
+
+    color: #fff;
+
+    font-size: 19px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.announcement-heading p {
+    margin: 0;
+
+    color: #9da7b3;
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Small status */
+.announcement-status {
+    position: absolute;
+
+    top: 10px;
+    right: 12px;
+
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    color: #00e676;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.announcement-status i {
+    font-size: 6px;
+}
+
+    .message-list {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+.text-card {
+    position: relative;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 25px 20px 25px 28px;
+
+    color: #ffffff;
+    background: transparent;
+
+    line-height: 1.7;
+    overflow-wrap: break-word;
+
+    /* Remove the old full border */
+    border: none;
+
+    /* Optional subtle background */
+    border-radius: 4px;
+
+    box-shadow: none;
+}
+
+
+/* =========================
+   LEFT DOUBLE LINES
+========================= */
+
+.text-card::before,
+.text-card::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    width: 2px;
+
+    border-radius: 10px;
+
+    background: #008cff;
+
+    box-shadow:
+        0 0 8px rgba(0, 140, 255, 0.45);
+}
+
+
+/* First line */
+.text-card::before {
+    left: 5px;
+}
+
+
+/* Second line */
+.text-card::after {
+    left: 11px;
+}
+
+    .text-card p {
+      margin: 0;
+      color: #ffffff;
+      font-size: 1rem;
+      white-space: pre-wrap;
+    }
+
+    .message-time {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: rgba(180, 210, 255, 0.65);
+      text-align: right;
+    }
+
+    .empty-state,
+    .loading-state {
+      max-width: 700px;
+      margin: 0 auto;
+      color: rgba(255, 255, 255, 0.55);
+      text-align: center;
+      padding: 20px;
+    }
