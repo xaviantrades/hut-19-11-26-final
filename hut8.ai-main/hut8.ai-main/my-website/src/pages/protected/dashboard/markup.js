@@ -94,11 +94,12 @@ Big tech companies have signaled AI spending won't slow down, with combined outl
 
   <!-- ========= STAT CARDS ========= -->
   <section class="stats">
-    <div class="card"><div class="num" id="total-deposited">0.00</div><div class="lab">Deposit details</div></div>
-    <div class="card"><div class="num" id="res-new-amount">0.00</div> <div class="lab" >Crypto Income</div></div>
-    <div class="card"><div class="num" id="aiinocu">0.00</div><div class="lab">AI Income</div></div>
+    <div class="card"><div class="num" id="total-deposited">—</div><div class="lab">Deposit details</div></div>
+    <div class="card"><div class="num" id="res-new-amount">—</div> <div class="lab" >Crypto Income</div></div>
+    <div class="card"><div class="num" id="aiinocu">—</div><div class="lab">AI Income</div></div>
     <div class="card"><div class="num">UGX 5,000.00</div><div class="lab">Reward & Bonus</div></div>
   </section>
+  <p style="color:#a4b4c2;font-size:12px;padding:0 12px">Financial totals are not connected. The member count is simulated.</p>
   <section class="stats3" style="margin-bottom: 20px;">
     <div class="card"><div class="num"  id="num" style="color: white;">0</div><div class="lab">Active Members</div></div>
     <div class="card"><div class="num" style="color: white;">$ 1.9 M</div><div class="lab">Total Withdraw</div></div>

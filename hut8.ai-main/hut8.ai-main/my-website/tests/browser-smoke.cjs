@@ -118,6 +118,17 @@ if (!process.env.CHROMIUM_EXECUTABLE_PATH) throw new Error('Set CHROMIUM_EXECUTA
     await failure.reload();
     await failure.waitForSelector('#authSignupForm:visible');
     await failure.close();
+    const signedOut = await browser.newPage();
+    await signedOut.route('**/api/**', route => route.fulfill({ status: 401, json: { authenticated: false } }));
+    await signedOut.goto(`${base}#/dashboard`);
+    await signedOut.waitForURL('**/#/auth');
+    await signedOut.waitForSelector('#authSignupForm:visible');
+    await signedOut.close();
+    const sessionError = await browser.newPage();
+    await sessionError.route('**/api/**', route => route.fulfill({ status: 500, json: { error: 'unavailable' } }));
+    await sessionError.goto(`${base}#/dashboard`);
+    await sessionError.waitForSelector('#global-error:visible');
+    await sessionError.close();
     const missingImport = await browser.newPage();
     await missingImport.route('**/authentication/page.js', route => route.abort());
     await missingImport.goto(base);

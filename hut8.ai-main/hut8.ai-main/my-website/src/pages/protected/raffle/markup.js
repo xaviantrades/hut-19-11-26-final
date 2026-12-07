@@ -13,7 +13,7 @@ export const raffleMarkup = `
     </div>
 
     <div class="draw-subtitle">
-        Next lucky number reveal at 7:00 PM
+        Next lucky number reveal at 7:00 PM (simulated on this device)
     </div>
 
     <!-- COUNTDOWN -->

@@ -16,6 +16,7 @@ const errorBox = document.getElementById('global-error');
 const styles = createStyleManager({ logger });
 const session = createSessionApi({ apiOrigin: appConfig.apiOrigin });
 let router;
+let guardController;
 const legacyUrl = path => new URL(path, appConfig.legacySiteOrigin || location.origin).href;
 const manager = createPageManager({ app, styles, globalStyles: ['./src/styles/app.css'], reportError: errors.report,
   context: {
@@ -32,8 +33,10 @@ function showError(error, context) {
 router = createRouter({ routes: pageRegistry,
   async onRoute({ route, isCurrent, path }) {
     logger.debug('Loading route', { module: 'app', route: path });
+    guardController?.abort();
+    guardController = new AbortController();
     if (route?.protected) {
-      const allowed = await requireSession(session);
+      const allowed = await requireSession(session, guardController.signal);
       if (!isCurrent()) return;
       if (!allowed) { await router.navigate(routes.AUTH, { replace: true }); return; }
     }

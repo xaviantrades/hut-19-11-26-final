@@ -85,7 +85,7 @@ export const referralMarkup = `
 
         <!-- LIVE EARNINGS TICKER CARD -->
         <div class="card">
-            <h2 class="section-title">Recent Earnings</h2>
+            <h2 class="section-title">Recent Earnings (simulated)</h2>
             <div class="ticker-container" id="earnings-ticker">
                 <!-- Javascript will inject items here -->
             </div>

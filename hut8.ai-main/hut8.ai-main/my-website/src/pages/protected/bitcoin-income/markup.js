@@ -66,10 +66,11 @@ export const bitcoinMarkup = `
     <h2>Buy Crypto</h2>
     <div class="balance-badge">
       <span>Balance:</span>
-      <strong id="display-balance">0.00 UGX</strong>
+      <strong id="display-balance">Unavailable</strong>
     </div>
   </div>
 
+  <p style="color:#a4b4c2;font-size:12px">Balance and purchasing are not connected yet.</p>
   <!-- Investment Amount Display -->
   <div class="invest-amount-container">
     <p class="invest-label">Amount to Invest</p>
