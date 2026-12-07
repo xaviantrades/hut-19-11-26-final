@@ -1,0 +1,262 @@
+/* =========================
+   BUY POPUP
+========================= */
+
+.buy-popup {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.72);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+
+    z-index: 9999;
+}
+
+
+/* SHOW POPUP */
+
+.buy-popup.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================
+   POPUP BOX
+========================= */
+
+.popup-box {
+    width: 100%;
+    max-width: 390px;
+
+    background: #10151d;
+
+    border: 1px solid #263342;
+    border-radius: 22px;
+
+    padding: 25px 20px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.6),
+        0 0 25px rgba(0, 140, 255, 0.12);
+
+    transform: translateY(20px) scale(0.96);
+
+    transition: transform 0.25s ease;
+}
+
+
+/* POPUP ANIMATION */
+
+.buy-popup.show .popup-box {
+    transform: translateY(0) scale(1);
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+.popup-box h3 {
+    margin: 0 0 18px;
+
+    color: #ffffff;
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   CRYPTO NAME
+========================= */
+
+.popup-crypto {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 70px;
+
+    padding: 8px 16px;
+
+    margin-bottom: 18px;
+
+    background: rgba(247, 147, 26, 0.12);
+
+    border: 1px solid rgba(247, 147, 26, 0.45);
+
+    border-radius: 50px;
+
+    color: #f7931a;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    box-shadow:
+        0 0 15px rgba(247, 147, 26, 0.12);
+}
+
+
+/* =========================
+   TEXT
+========================= */
+
+.popup-box p {
+    margin: 12px 0;
+
+    color: #aeb8c5;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   SELECTED CRYPTO
+========================= */
+
+.popup-box .crypto {
+    display: inline-block;
+
+    color: #ffffff;
+
+    font-weight: 700;
+}
+
+
+/* =========================
+   AMOUNT
+========================= */
+
+#selectedAmount {
+    display: inline-block;
+
+    margin-left: 4px;
+
+    color: #00e676;
+
+    font-size: 17px;
+
+    font-weight: 800;
+}
+
+
+/* =========================
+   PROMOTIONAL NOTE
+========================= */
+
+.popup-box p:nth-of-type(2) {
+    margin-top: 18px;
+    padding: 12px;
+
+    background: rgba(0, 140, 255, 0.07);
+
+    border: 1px solid rgba(0, 140, 255, 0.18);
+
+    border-radius: 12px;
+
+    color: #9fcfff;
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   BUY BUTTON
+========================= */
+
+.popup-buy {
+    width: 100%;
+
+    margin-top: 18px;
+
+    padding: 13px 16px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #00c853,
+        #00e676
+    );
+
+    color: #06140b;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 20px rgba(0, 230, 118, 0.22);
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.popup-buy:active {
+    transform: scale(0.97);
+
+    box-shadow:
+        0 3px 10px rgba(0, 230, 118, 0.15);
+}
+
+
+/* =========================
+   CANCEL BUTTON
+========================= */
+
+.close-popup {
+    width: 100%;
+
+    margin-top: 10px;
+
+    padding: 12px 16px;
+
+    border: 1px solid #303b48;
+
+    border-radius: 12px;
+
+    background: transparent;
+
+    color: #8e99a8;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.close-popup:active {
+    background: #1a222c;
+    color: #ffffff;
+}
