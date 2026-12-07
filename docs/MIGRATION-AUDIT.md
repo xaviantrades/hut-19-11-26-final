@@ -56,12 +56,10 @@ The common six-item bottom bar (dashboard, raffle, chats, AI, bitcoin-income, ac
 
 Static source inspection is not evidence that login, payments, Firebase operations, CSS or legacy navigation work end to end. The Firebase project, rules, service account, existing user accounts and payment sandbox were not available for this audit; the external service implementations were not inspected. A complete call-graph and page-by-page functional verification remain necessary. Do not interpret this document as a completed migration.
 
-## Foundation status
+## Migration status: authentication entry point
 
-`my-website/src/core/` contains **isolated, not yet wired into the legacy site** hash routing, stylesheet loading, lifecycle, logging and error-reporting primitives. `src/package.json` scopes ES modules to that new directory only; the existing CommonJS server is unchanged. Node's built-in test runner can run their unit tests:
+The new `my-website/index.html` boots `src/core/app.js`. The router, style manager, error handler, lifecycle and new page manager now run in that entry point. It loads a JavaScript-rendered version of the existing public sign-up/login screen on `#/` and `#/auth`, and a not-found page for unknown hashes. The original authentication markup and scoped CSS were extracted into a page module and stylesheet; its wave effect was adapted into a disposable component. Login and signup retain the existing session API contract and currently redirect to the legacy dashboard after login. The old files and server remain unchanged and are still the authoritative production site.
 
-```sh
-node --test hut8.ai-main/hut8.ai-main/my-website/tests/core.test.mjs
-```
+The static preview alone cannot sign in: the trusted session API and legacy dashboard must be available, with an appropriate same-origin or explicitly configured cross-origin cookie/CORS strategy. Firebase is not initialized by the new screen; it remains a dependency of the legacy protected pages. No protected page, financial operation or Firebase integration has been migrated or validated. Do not deploy this partial entry as a replacement site.
 
-The tests use mock browser objects, not a real browser, Firebase, authentication or payment services. No pages or shared components have yet been migrated. No production entry point, page manager, route guard, deployment workflow, generated Firebase configuration, or replacement backend has been added. Native stylesheet links preserve CSS `url()` resolution; callers must hide old content when activating potentially unscoped page styles. Page transition sequencing, actual page-specific CSS isolation and cleanup still need integration tests. The existing Express site and HTML remain authoritative until their replacements pass the migration gates above.
+`npm test` uses Node's built-in runner. `tests/browser-smoke.cjs` exercises the new UI in Chromium against **mocked** API responses; it also exercises a direct hash URL, navigation, Back/Forward, CSS loading, and the legacy-dashboard handoff. The test was run both at the server root and a nested `/my-website/` path. It does not establish that real authentication, Firebase operations or payments work. Further browser and integration tests with a secure backend and real test accounts are required.

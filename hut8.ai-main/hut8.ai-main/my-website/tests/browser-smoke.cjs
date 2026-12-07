@@ -1,0 +1,70 @@
+// Optional browser integration test. See README.md for dependencies and setup.
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright-core');
+const base = process.env.HUT8_TEST_URL || 'http://127.0.0.1:8000/';
+if (!process.env.CHROMIUM_EXECUTABLE_PATH) throw new Error('Set CHROMIUM_EXECUTABLE_PATH to a Chromium executable');
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH, args: ['--no-sandbox', '--enable-unsafe-swiftshader'], headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const errors = []; const requests = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/api/**', async route => {
+      const request = route.request();
+      const path = new URL(request.url()).pathname;
+      requests.push({ path, method: request.method() });
+      if (path === '/api/me') return route.fulfill({ status: 401, json: { authenticated: false } });
+      if (path === '/api/signup' || path === '/api/login') return route.fulfill({ status: 200, json: { success: true } });
+      return route.fulfill({ status: 404, json: { error: 'not found' } });
+    });
+    await page.route('**/dashboard', route => route.fulfill({ status: 200, contentType: 'text/plain', body: 'legacy dashboard' }));
+    await page.goto(`${base}#/auth`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('#authSignupForm');
+    assert.equal(await page.locator('#authSignupForm').isVisible(), true);
+    assert.equal(await page.locator('#authPage').evaluate(el => getComputedStyle(el).display), 'flex');
+    await page.locator('#authSName').fill('0701234567');
+    await page.locator('#authSpass').fill('password123');
+    await page.locator('#authSPass').fill('wrongpass');
+    await page.locator('#authSCaptcha').fill(await page.locator('#authSCode').textContent());
+    await page.locator('#authSignupForm button[type=submit]').click();
+    assert.equal(await page.locator('#authSMsg').textContent(), 'Passwords do not match.');
+    assert.equal(requests.some(request => request.path === '/api/signup'), false);
+    await page.locator('#authSPass').fill('password123');
+    await page.locator('#authSignupForm button[type=submit]').click();
+    await page.waitForFunction(() => document.querySelector('#authSMsg').textContent.includes('successfully'));
+    await page.waitForSelector('#authLoginForm:visible');
+    assert.equal(requests.some(request => request.path === '/api/signup' && request.method === 'POST'), true);
+    await page.locator('#authLEmail').fill('0701234567');
+    await page.locator('#authLPass').fill('password123');
+    await page.locator('#authLCaptcha').fill(await page.locator('#authLCode').textContent());
+    await page.locator('#authLoginForm button[type=submit]').click();
+    await page.waitForURL('**/dashboard');
+    assert.equal(requests.some(request => request.path === '/api/login' && request.method === 'POST'), true);
+    await page.goto(`${base}#/missing`);
+    await page.waitForSelector('.app-message');
+    assert.equal(await page.locator('.app-message h1').textContent(), 'Page not found');
+    await page.locator('.app-message a').click();
+    await page.waitForSelector('#authSignupForm');
+    assert.ok((await page.locator('.waves canvas').count()) <= 1);
+    await page.goBack(); await page.waitForSelector('.app-message');
+    await page.goForward(); await page.waitForSelector('#authSignupForm');
+    assert.deepEqual(errors, []);
+    // Verify failures are visible and a later navigation can recover.
+    const failure = await browser.newPage();
+    await failure.route('**/api/**', route => route.fulfill({ status: 401, json: { authenticated: false } }));
+    const blockCSS = route => route.abort();
+    await failure.route('**/authentication/style.css', blockCSS);
+    await failure.goto(base);
+    await failure.waitForSelector('#global-error:visible');
+    await failure.unroute('**/authentication/style.css', blockCSS);
+    await failure.reload();
+    await failure.waitForSelector('#authSignupForm:visible');
+    await failure.close();
+    const missingImport = await browser.newPage();
+    await missingImport.route('**/authentication/page.js', route => route.abort());
+    await missingImport.goto(base);
+    await missingImport.waitForSelector('#global-error:visible');
+    await missingImport.close();
+    console.log('Browser smoke test passed (mock session API; no real payments or Firebase).');
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });
